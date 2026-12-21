@@ -1,0 +1,11 @@
+title: Jake McNulty
+description: Game & Systems Designer
+url: "https://cakemanm.github.io"
+baseurl: ""
+
+permalink: /writing/:title/      # where blog and writing posts will live later
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md

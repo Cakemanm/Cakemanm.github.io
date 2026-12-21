@@ -1,343 +1,507 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Jake McNulty — Portfolio</title>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jake McNulty - Portfolio</title>
     <link rel="stylesheet" href="styles.css">
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Courier+Prime:wght@400;700&family=Cedarville+Cursive&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 </head>
 <body>
-
-    <!-- NAV -->
+    <!-- Nav Bar-->
     <nav class="nav">
-        <span class="nav-logo">JM</span>
+        <a href="#hero" class="nav-text">JAM</a>
+        <span class="nav-icon">&#x269C;&#xFE0E;</span>
         <ul class="nav-links">
-            <li><a href="#about"><i class="fa-solid fa-user"></i> About</a></li>
-            <li><a href="#skills"><i class="fa-solid fa-code"></i> Skills</a></li>
-            <li><a href="#projects"><i class="fa-solid fa-folder-open"></i> Projects</a></li>
-            <li><a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+            <li><a href="files/resume.pdf"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>Resume</a></li>
+            <li><a href="#highlighted-work"><i class="fa-solid fa-gamepad" aria-hidden="true"></i>Highlighted Work</a></li>
+            <li><a href="#tabletop"><i class="fa-solid fa-dice-d20" aria-hidden="true"></i>TTRPG Design</a></li>
+            <li><a href="#other-projects"><i class="fa-solid fa-folder-open" aria-hidden="true"></i>Other Projects</a></li>
+            <li><a href="#about-skills"><i class="fa-solid fa-user" aria-hidden="true"></i>About & Skills</a></li>
+            <li><a href="#contact"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Contact</a></li>
         </ul>
     </nav>
 
-    <!-- HERO -->
-    <header class="hero">
-        <div class="hero-paint-bg"></div>
-        <div class="hero-paint-mid"></div>
-        <div class="hero-paint-vignette"></div>
-        <div class="hero-paint-grain"></div>
-        <div class="hero-paint-streaks"></div>
-        <div class="hero-content fade-in">
-            <div class="hero-avatar-wrap">
-                <img src="images/self.JPG" alt="Jake McNulty" class="hero-avatar">
-            </div>
-            <p class="hero-label">// computer science student · UofSC</p>
-            <h1 class="hero-name">Jake<br><span>McNulty</span></h1>
-            <p class="hero-sub"><i class="fa-solid fa-gamepad"></i> Game Developer &amp; Software Engineer</p>
-            <div class="hero-cta">
-                <a href="#projects" class="btn-primary"><i class="fa-solid fa-folder-open"></i> View Projects</a>
-                <a href="files/Resume.pdf" class="btn-ghost" target="_blank"><i class="fa-solid fa-file-pdf"></i> Resume</a>
+    <!-- Hero Section -->
+     <section id="hero" class="hero">
+        <div class="hero-text">
+            <p class="hero-eyebrow">&#x269C;&#xFE0E; Hello, I am</p>
+            <h1 class="hero-name">Jake McNulty</h1>
+            <p class="hero-title">Game &amp; Systems Designer</p>
+            <p class="hero-tagline">I design combat, progression, and crafting systems for tabletop and video games.</p>
+
+            <div class="hero-buttons">
+                <a href="#highlighted-work" class="btn">View Work</a>
+                <a href="files/resume.pdf" class="btn">Resume</a>
             </div>
         </div>
-        <div class="hero-scroll-hint">scroll down ↓</div>
-    </header>
+        <img src="images/self.JPG" alt="Picture of Jake McNulty" class="hero-image">
+     </section>
 
-    <!-- ABOUT -->
-    <section class="section about-section reveal" id="about">
-        <div class="about-inner">
-            <div class="about-label">
-                <span class="tag">01 / About</span>
-            </div>
-            <div class="about-body">
-                <h2 class="section-heading">Mission</h2>
-                <p class="about-text">
-                    My mission is to further advance my knowledge and expertise in software development 
-                    to create interactive and immersive video game experiences with powerful narratives and creatively 
-                    inspiring gameplay that allows for personalized experiences.
+    <!-- Highlighted Work -->
+     <section id="highlighted-work" class="section">
+        <header class="section-header">
+            <h2>Highlighted Work</h2>
+            <div class="divider"><span>&#x269C;&#xFE0E;</span></div>
+            <p>Combat, progression, and crafting systems. (Digital and Tabletop)</p>
+        </header>
+
+        <div class="card-grid">
+
+            <!-- Verdant Grove Card -->
+            <a href="projects/verdantgrove.html" class="card">
+                <div class="card-media">
+                    <img src="images/verdantgrove.png" alt="Verdant Grove Image">
+                </div>
+                <div class="card-body">
+                    <p class="card-role">Team Project - Design & Programming Lead</p>
+                    <h3 class="card-title">Verdant Grove</h3>
+                    <p class="card-hook">A 3D first-person semi-souls-like built around dodge combat and upgrade-driven exploration and stat progression. 
+                        Fight through an undead crypt dungeon, a poisonous swamp, and a monster tower guarded by a giant fallen knight. 
+                        Rest at campfire save points and upgrade your character using Investment Points gained from fallen enemies on your quest.</p>
+                    <ul class="card-tags">
+                        <li>Unity</li>
+                        <li>C#</li>
+                        <li>Combat Design</li>
+                        <li>Level Design</li>
+                        <li>Enemy Design</li>
+                    </ul>
+                    <span class="card-link">View Project &rarr;</span>
+                </div>
+            </a>
+            
+            <!-- Dreamscape Card -->
+            <a href="projects/dreamscape.html" class="card">
+                <div class="card-media">
+                    <img src="images/dreamscape.png" alt="Dreamscape Image">
+                </div>
+                <div class="card-body">
+                    <p class="card-role">Solo Project - Lead Designer & Developer</p>
+                    <h3 class="card-title">Dreamscape</h3>
+                    <p class="card-hook">TTRPG Systems designed for high-action stories and highly customizable experiences 
+                        allowing players to build up their characters in classless progression. 
+                        Providing a variety of systems to assist in player skill creation, mechanical worldbuilding, and item crafting using unique materials.</p>
+                    <ul class="card-tags">
+                        <li>Systems Design</li>
+                        <li>Combat Design</li>
+                        <li>Progression Design</li>
+                        <li>Crafting Design</li>
+                        <li>Team Leadership</li>
+                    </ul>
+                    <span class="card-link">View Project &rarr;</span>
+                </div>
+            </a>
+
+            <!-- Project: Deepspace Card -->
+            <a href="projects/deepspace.html" class="card">
+                <div class="card-media">
+                    <span class="card-badge">In development</span>
+                    <img src="images/deepspace.png" alt="Project: Deepspace Image">
+                </div>
+                <div class="card-body">
+                    <p class="card-role">Team Capstone Project - Player Programmer</p>
+                    <h3 class="card-title">Project: Deepspace</h3>
+                    <p class="card-hook">A 3D story-driven horror puzzle action game set on a collapsing research space station 
+                        slowly falling into a black hole causing distortions in space and time. 
+                        Play as an escaped test subject who has become host to an alien symbiote as they fight against unknown 
+                        horrors and try to make sense of the constantly shifting surroundings.</p>
+                    <ul class="card-tags">
+                        <li>Unity</li>
+                        <li>C#</li>
+                        <li>Gameplay Programming</li>
+                        <li>Player Systems</li>
+                    </ul>
+                    <span class="card-link">View Project &rarr;</span>
+                </div>
+            </a>
+
+            <!-- Turbulent Tides Card -->
+            <a href="projects/tides.html" class="card">
+                <div class="card-media">
+                    <img src="images/turbulenttides.png" alt="Turbulent Tides Image">
+                </div>
+                <div class="card-body">
+                    <p class="card-role">Team Project - Gameplay Design Lead</p>
+                    <h3 class="card-title">Turbulent Tides</h3>
+                    <p class="card-hook">Explore the ocean depths in search of increasingly more valuable treasure as you descend deeper. 
+                        But beware, the deeper one ventures, the more dangerous the threats. 
+                        Use the gold you earn to upgrade your character’s capabilities.</p>
+                    <ul class="card-tags">
+                        <li>Unity</li>
+                        <li>C#</li>
+                        <li>Gameplay Design</li>
+                    </ul>
+                    <span class="card-link">View Project &rarr;</span>
+                </div>
+            </a>
+
+        </div>
+     </section>
+
+    <!-- Tabletop Design-->
+     <section id="tabletop" class="section">
+        <header class="section-header">
+            <h2>TTRPG Design</h2>
+            <div class="divider"><span>&#x269C;&#xFE0E;</span></div>
+            <p>Self-made custom worldbuilding settings designed for homemade tabletop game systems.</p>
+        </header>
+
+        <div class="card-grid">
+
+            <!-- Hozen Card -->
+            <a href="projects/hozen.html" class="card">
+                <div class="card-media">
+                    <img src="images/hozenmap.png" alt="Hozen High: Reborn Image">
+                </div>
+                <div class="card-body">
+                    <p class="card-role">Solo Project - Lead Designer</p>
+                    <h3 class="card-title">Hozen High: Reborn</h3>
+                    <p class="card-hook">At the center of innovation and fame, the name of one school has always reigned supreme: Hozen High. 
+                        A school not for the rich and high class, but for the special few who will lead the future. 
+                        Hidden away and protected by unknown forces, those that attend never return the same.</p>
+                    <ul class="card-tags">
+                        <li>Worldbuilding</li>
+                        <li>Faction Design</li>
+                        <li>Magic System Design</li>
+                        <li>Narrative Design</li>
+                    </ul>
+                    <span class="card-link">View Project &rarr;</span>
+                </div>
+            </a>
+
+            <!-- Voyagers Card -->
+            <a href="projects/voyagers.html" class="card">
+                <div class="card-media">
+                    <img src="images/voyagers.png" alt="Voyagers Image">
+                </div>
+                <div class="card-body">
+                    <p class="card-role">Solo Project - Lead Designer</p>
+                    <h3 class="card-title">Voyagers</h3>
+                    <p class="card-hook">A world uncharted and untested, governed not by humanity but by monsters. 
+                        Descend into The Great Chasm, layered with specialized extreme environments and sparsely dotted with villages who have learned to adapt. 
+                        Learn about a variety of new creatures and plants, utilizing the remnants of the past as your guide. If there is an end, what lies there?</p>
+                    <ul class="card-tags">
+                        <li>Worldbuilding</li>
+                        <li>Creature Design</li>
+                        <li>Ecosystem Design</li>
+                        <li>Survival & Crafting Systems</li>
+                    </ul>
+                    <span class="card-link">View Project &rarr;</span>
+                </div>
+            </a>
+
+        </div>
+     </section>
+
+    <!-- Other Projects -->
+    <section id="other-projects" class="section">
+        <header class="section-header">
+            <h2>Other Projects</h2>
+            <div class="divider"><span>&#x269C;&#xFE0E;</span></div>
+            <p>Software and web projects from coursework and personal work.</p>
+        </header>
+
+        <div class="mini-grid">
+
+            <!-- Relief Request-->
+             <article class="mini-card">
+                <img src="images/relief.png" alt="Relief Request App Screen" class="mini-thumb" loading="lazy">
+                <div class="mini-body">
+                    <p class="card-role">Team - CSCE247: Software Engineering - FA'26</p>
+                    <h3 class="mini-title">Relief Request</h3>
+                    <p class="mini-desc">An app that allows people to request emergency aid during a hurricane</p>
+                    <ul class="card-tags">
+                        <li>Java</li>
+                        <li>JavaFX</li>
+                        <li>Software Engineering</li>
+                    </ul>
+                    <div class="mini-links">
+                        <a href="https://github.com/Cakemanm/hurricane-request-rescue" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i>View Code</a>
+                    </div>
+                </div>
+             </article>
+
+             <!-- Charity: Water Game = Water Drop-->
+             <article class="mini-card">
+                <img src="images/charitywater.png" alt="Charity Water Game Screen" class="mini-thumb" loading="lazy">
+                <div class="mini-body">
+                    <p class="card-role">Solo - Career Acceleration Program - SU'26</p>
+                    <h3 class="mini-title">Charity: Water Game = Water Drop</h3>
+                    <p class="mini-desc">A browser game that tells charity: water's story through play.</p>
+                    <ul class="card-tags">
+                        <li>JavaScript</li>
+                        <li>HTML/CSS</li>
+                        <li>Web Game</li>
+                    </ul>
+                    <div class="mini-links">
+                        <a href="https://cakemanm.github.io/Completed-charity-water-Game/" target="_blank" rel="noopener"><i class="fa-solid fa-play" aria-hidden="true"></i>Play</a>
+                        <a href="https://github.com/Cakemanm/Completed-charity-water-Game/" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i>View Code</a>
+                    </div>
+                </div>
+             </article>
+
+             <!-- NASA Space Explorer-->
+             <article class="mini-card">
+                <img src="images/nasa.png" alt="NASA Space Explorer Screen" class="mini-thumb" loading="lazy">
+                <div class="mini-body">
+                    <p class="card-role">Solo - Career Acceleration Program - SU'26</p>
+                    <h3 class="mini-title">NASA Space Explorer</h3>
+                    <p class="mini-desc">An interface for exploring planets and missions using NASA data.</p>
+                    <ul class="card-tags">
+                        <li>JavaScript</li>
+                        <li>HTML/CSS</li>
+                        <li>NASA API</li>
+                    </ul>
+                    <div class="mini-links">
+                        <a href="https://cakemanm.github.io/07-nasa-space-explorer/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>Live Demo</a>
+                        <a href="https://github.com/Cakemanm/07-nasa-space-explorer/" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i>View Code</a>
+                    </div>
+                </div>
+             </article>
+
+             <!-- L'Oreal Chatbot-->
+             <article class="mini-card">
+                <img src="images/loreal.png" alt="L' Oreal Chatbot Screen" class="mini-thumb" loading="lazy">
+                <div class="mini-body">
+                    <p class="card-role">Solo - Career Acceleration Program - SU'26</p>
+                    <h3 class="mini-title">L'Oréal Chatbot</h3>
+                    <p class="mini-desc">A product-support chatbot that answers beauty and product questions.</p>
+                    <ul class="card-tags">
+                        <li>JavaScript</li>
+                        <li>HTML/CSS</li>
+                        <li>LLM API Integration</li>
+                    </ul>
+                    <div class="mini-links">
+                        <a href="https://cakemanm.github.io/08-prj-loreal-chatbot/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>Live Demo</a>
+                        <a href="https://github.com/Cakemanm/08-prj-loreal-chatbot/" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i>View Code</a>
+                    </div>
+                </div>
+             </article>
+
+        </div>
+
+        <p class="more-link">
+            <a href="https://github.com/Cakemanm?tab=repositories" target="_blank" rel="noopener">
+                More on GitHub &rarr;
+            </a>
+        </p>
+
+    </section>
+
+    <!-- About & Skills Section -->
+     <section id="about-skills" class="section">
+        <header class="section-header">
+            <h2>About Me & My Skills</h2>
+            <div class="divider"><span>&#x269C;&#xFE0E;</span></div>
+        </header>
+
+        <ul class="about-chunks">
+            <li><span class="about-label">Class</span>Game &amp; Systems Designer</li>
+            <li><span class="about-label">Level</span>CS Senior @ UofSC '27</li>
+            <li><span class="about-label">Origin</span>Columbia, SC</li>
+        </ul>
+
+        <div class="about-grid">
+            <div class="about-story">
+                <p>Since 2016 I have wanted to make my own video game after being inspired by Arcane Adventures on Roblox. 
+                    In 2019/2020, I was inspired to make my own Trello boards for game ideas inspired by Rogue Lineage on Roblox.
+                    Since 2021 I've been handmaking my own custom TTRPG systems and settings.</p>
+                <p>I want to make a game that I would love to play and get lost in with my friends. 
+                    A world where people can create a character and be whoever they would like in a fantastical world like no other.
+                    I think stories are important and natural-born connection can uplift a gameplay experience.
                 </p>
-                <div class="about-meta">
-                    <div class="about-meta-item">
-                        <span class="meta-label">Degree</span>
-                        <span class="meta-value">A.A. + B.S. Computer Science (in progress)</span>
-                    </div>
-                    <div class="about-meta-item">
-                        <span class="meta-label">School</span>
-                        <span class="meta-value">University of South Carolina — 2nd Year</span>
-                    </div>
-                    <div class="about-meta-item">
-                        <span class="meta-label">Courses</span>
-                        <span class="meta-value">CSCE 145 · CSCE 146 · Unix/Linux Fundamentals</span>
-                    </div>
+                <p>My mission is to further advance my knowledge and expertise in software development to create interactive and immersive video game experiences 
+                    with powerful narratives and creatively inspiring gameplay that allows for personalized experiences.</p>
+            </div>
+
+            <div class="about-facts">
+                <dl class="fact-group">
+                    <dt class="about-label">Education</dt>
+                    <dd>B.S. Computer Science, University of South Carolina</dd>
+                    <dt class="about-label">Associate's</dt>
+                    <dd>A.A, York Technical College - Cum Laude</dd>
+                </dl>
+
+                <dl class="fact-group">
+                    <dt class="about-label">Currently Building</dt>
+                    <dd>Project: Deepspace</dd>
+                </dl>
+
+                <dl class="fact-group">
+                    <dt class="about-label">All-Time Favorites</dt>
+                    <dd>Clair Obscur - Hollow Knight - Dark Souls III</dd>
+                    <dt class="about-label">Dream Project</dt>
+                    <dd>Narrative-driven RPG with multiplayer elements</dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="skills-ribbon">
+            <p class="skills-label">Skills &amp; Tools</p>
+                
+            <div class="skills-groups">
+                <div class="skill-group">
+                    <p class="about-label">Game Dev</p>
+                    <ul class="skills-icons">
+                        <li><i class="devicon-unity-plain" aria-hidden="true"></i>Unity</li>
+                        <li><i class="fa-solid fa-gamepad" aria-hidden="true"></i>GameMaker</li>
+                        <li><i class="devicon-luau-plain" aria-hidden="true"></i>Roblox Studio</li>
+                        <li><i class="fa-solid fa-cube" aria-hidden="true"></i>Minecraft Modding</li>
+                    </ul>
                 </div>
-                <div class="about-meta">
-                    <div class="about-meta-item">
-                        <span class="meta-label">Currently Learning</span>
-                        <span class="meta-value">C++ · Advanced Linux</span>
-                    </div>
-                    <div class="about-meta-item">
-                        <span class="meta-label">All-Time Favorites</span>
-                        <span class="meta-value">Clair Obscur · Hollow Knight · Dark Souls III</span>
-                    </div>
-                    <div class="about-meta-item">
-                        <span class="meta-label">Dream Project</span>
-                        <span class="meta-value">Ship an original narrative-driven indie game</span>
-                    </div>
+
+                <div class="skill-group">
+                    <p class="about-label">Languages</p>
+                    <ul class="skills-icons">
+                        <li><i class="devicon-csharp-plain" aria-hidden="true"></i>C#</li>
+                        <li><i class="devicon-java-plain" aria-hidden="true"></i>Java</li>
+                        <li><i class="devicon-cplusplus-plain" aria-hidden="true"></i>C++</li>
+                        <li><i class="devicon-python-plain" aria-hidden="true"></i>Python</li>
+                    </ul>
                 </div>
-                <div class="about-chips">
-                    <span class="chip">Game Dev</span>
-                    <span class="chip">Java</span>
-                    <span class="chip">HTML/CSS</span>
-                    <span class="chip">UX Design</span>
-                    <span class="chip">Unix / Linux Fundamentals</span>
-                    <span class="chip">C++</span>
-                    <span class="chip">LUA</span>
+
+                <div class="skill-group">
+                    <p class="about-label">Web</p>
+                    <ul class="skills-icons">
+                        <li><i class="devicon-html5-plain" aria-hidden="true"></i>HTML</li>
+                        <li><i class="devicon-css3-plain" aria-hidden="true"></i>CSS</li>
+                        <li><i class="devicon-javascript-plain" aria-hidden="true"></i>JavaScript</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group">
+                    <p class="about-label">Tools</p>
+                    <ul class="skills-icons">
+                        <li><i class="devicon-git-plain" aria-hidden="true"></i>Git</li>
+                        <li><i class="devicon-github-original" aria-hidden="true"></i>GitHub</li>
+                        <li><i class="devicon-linux-plain" aria-hidden="true"></i>Linux</li>
+                        <li><i class="devicon-bash-plain" aria-hidden="true"></i>Bash</li>
+                    </ul>
                 </div>
             </div>
+
+            <ul class="card-tags skills-design">
+                <li>Systems Design</li>
+                <li>Combat Design</li>
+                <li>Progression Design</li>
+                <li>Level Design</li>
+                <li>Worldbuilding</li>
+                <li>Team Leadership</li>
+            </ul>
+
+            <p class="skills-label certs-label">Certifications</p>
+            <ul class="certs">
+                <li>
+                    <a href="https://www.credential.net/2db02698-f4b5-4c34-a26f-3ce22a029740#acc.fXRHEcOi" target="_blank" rel="noopener" class="cert">
+                        <img src="images/certs/webdevcert.png" alt="Web Development Certificataion Image" loading="lazy">
+                        <span class="cert-name">
+                            Web Development Certification
+                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://www.credential.net/64cd5b58-b147-4e05-a74d-63d1ec53b05e#acc.Wgonq6eG" target="_blank" rel="noopener" class="cert">
+                        <img src="images/certs/intercultcert.png" alt="Intercultural Skills Certificataion Image" loading="lazy">
+                        <span class="cert-name">
+                            Intercultural Skills Certification
+                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://www.credential.net/fc2df312-6cad-49d2-9e66-0e1464afc253#acc.uwAOgMkx" target="_blank" rel="noopener" class="cert">
+                        <img src="images/certs/aiprofskillcert.png" alt="AI Professional Skills Certification Image" loading="lazy">
+                        <span class="cert-name">
+                            AI Professional Skills Certification
+                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://www.credential.net/fb324ad9-2d20-4a17-8d0f-ed755a996341#acc.mgkH6r8l" target="_blank" rel="noopener" class="cert">
+                        <img src="images/certs/aijavacert.png" alt="AI-Powered Javascript Certificataion Image" loading="lazy">
+                        <span class="cert-name">
+                            AI-Powered Javascript Certification
+                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </span>
+                    </a>
+                </li>
+            </ul>
         </div>
     </section>
 
-    <!-- SKILLS -->
-    <section class="section skills-section reveal" id="skills">
-        <div class="section-inner">
-            <span class="tag">02 / Skills &amp; Resume</span>
-            <h2 class="section-heading">What I Bring</h2>
+    <!-- Contact Section -->
+     <section id="contact" class="section">
+        <header class="section-header">
+            <h2>Contact Me</h2>
+            <div class="divider"><span>&#x269C;&#xFE0E;</span></div>
+            <p>Interested in collaborating or have a question? Feel free to reach out.</p>
+        </header>
 
-            <!-- Tech Logos -->
-            <div class="tech-logos">
-                <div class="tech-logo-item">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java">
-                    <span>Java</span>
-                </div>
-                <div class="tech-logo-item">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5">
-                    <span>HTML5</span>
-                </div>
-                <div class="tech-logo-item">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3">
-                    <span>CSS3</span>
-                </div>
-                <div class="tech-logo-item">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Linux">
-                    <span>Linux</span>
-                </div>
-                <div class="tech-logo-item">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg" alt="Bash">
-                    <span>Bash</span>
-                </div>
-                <div class="tech-logo-item">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git">
-                    <span>Git</span>
-                </div>
-                <div class="tech-logo-item">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub">
-                    <span>GitHub</span>
-                </div>
-            </div>
+        <div class="contact-card">
+            <p class="contact-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                Open to Work - Graduating May 2027
+            </p>
 
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fa-solid fa-gamepad"></i></div>
-                    <h3>Game Development</h3>
-                    <p>Building immersive, narrative-driven experiences with engaging gameplay loops.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fa-brands fa-java"></i></div>
-                    <h3>Java</h3>
-                    <p>Object-oriented programming, data structures, and console applications.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fa-solid fa-laptop-code"></i></div>
-                    <h3>Web Dev</h3>
-                    <p>Crafting clean, structured web pages using HTML, CSS, and modern layout techniques.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fa-solid fa-pen-ruler"></i></div>
-                    <h3>UX &amp; Design</h3>
-                    <p>Affinity diagrams, problem statements, user flows, and iterative sketching.</p>
-                </div>
+            <p class="contact-pitch">
+                I'm looking for entry-level programming and game design roles, especially in 
+                <strong>systems, combat, and technical design</strong>.
+                Based in Columbia, SC and open to relocation or remote work.
+            </p>
+
+            <div class="contact-email">
+                <a href="mailto:jakeamcnu@gmail.com" class="contact-address">jakeamcnu@gmail.com</a>
+                <button type="button" class="copy-btn" aria-label="Copy email address">
+                    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                </button>
             </div>
-            <div class="resume-links">
-                <p class="resume-label"><i class="fa-solid fa-file-lines"></i> Download My Resume</p>
-                <div class="resume-btns">
-                    <a href="files/Resume.pdf" class="btn-primary" target="_blank"><i class="fa-solid fa-file-pdf"></i> PDF Version</a>
-                    <a href="resume.html" class="btn-ghost"><i class="fa-solid fa-code"></i> HTML Version</a>
-                </div>
+            <p class="copy-status" aria-live="polite"></p>
+
+            <div class="hero-buttons contact-buttons">
+                <a href="mailto:jakeamcnu@gmail.com" class="btn">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i> Email Me
+                </a>
+                <a href="files/resume.pdf" class="btn">
+                    <i class="fa-solid fa-file-lines" aria-hidden="true"></i>Resume
+                </a>
             </div>
         </div>
+        
     </section>
 
-    <!-- PROJECTS -->
-    <section class="section projects-section reveal" id="projects">
-        <div class="section-inner">
-            <span class="tag">03 / Projects</span>
-            <h2 class="section-heading">Highlighted Work</h2>
-            <div class="projects-grid">
+    <!-- Footer -->
+     <footer class="footer">
+        <span class="footer-icon">&#x269C;&#xFE0E;</span>
 
-                <article class="project-card">
-                    <a href="files/statement.pdf" target="_blank" class="project-img-link">
-                        <div class="project-img-wrap">
-                            <img src="images/problem.png" alt="Problem Statement">
-                            <div class="project-overlay">View PDF ↗</div>
-                        </div>
-                    </a>
-                    <div class="project-info">
-                        <span class="project-num">01</span>
-                        <h3><a href="files/statement.pdf" target="_blank">Problem Statement</a></h3>
-                        <p>Crosswalk timing across the city is inadequate for safe pedestrian crossing — a UX problem statement exploring real-world infrastructure gaps.</p>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <a href="files/affinity.pdf" target="_blank" class="project-img-link">
-                        <div class="project-img-wrap">
-                            <img src="images/affinity.png" alt="Affinity Diagram">
-                            <div class="project-overlay">View PDF ↗</div>
-                        </div>
-                    </a>
-                    <div class="project-info">
-                        <span class="project-num">02</span>
-                        <h3><a href="files/affinity.pdf" target="_blank">Affinity Diagram</a></h3>
-                        <p>A structured diagram highlighting 5 key problem areas alongside actionable solution spaces using affinity mapping methodology.</p>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <a href="files/sketches.pdf" target="_blank" class="project-img-link">
-                        <div class="project-img-wrap">
-                            <img src="images/sceneOne.png" alt="Sketches">
-                            <div class="project-overlay">View PDF ↗</div>
-                        </div>
-                    </a>
-                    <div class="project-info">
-                        <span class="project-num">03</span>
-                        <h3><a href="files/sketches.pdf" target="_blank">App Sketches</a></h3>
-                        <p>Three scenario sketches demonstrating the app's usage in context — an early ideation phase bringing the concept to life.</p>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <a href="https://cakemanm.github.io/Completed-charity-water-Game/" target="_blank" class="project-img-link">
-                        <div class="project-img-wrap">
-                            <img src="images/charity-water.png" alt="Charity Water Game">
-                            <div class="project-overlay">Live Demo ↗</div>
-                        </div>
-                    </a>
-                    <div class="project-info">
-                        <span class="project-num">04</span>
-                        <h3><a href="https://cakemanm.github.io/Completed-charity-water-Game/" target="_blank">Charity Water Game</a></h3>
-                        <p>An interactive game experience built around the Charity: Water theme, showcasing creative web gameplay and charity-focused storytelling.</p>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <a href="https://cakemanm.github.io/07-nasa-space-explorer/" target="_blank" class="project-img-link">
-                        <div class="project-img-wrap">
-                            <img src="images/nasa-space.png" alt="NASA Space Explorer">
-                            <div class="project-overlay">Live Demo ↗</div>
-                        </div>
-                    </a>
-                    <div class="project-info">
-                        <span class="project-num">05</span>
-                        <h3><a href="https://cakemanm.github.io/07-nasa-space-explorer/" target="_blank">NASA Space Explorer</a></h3>
-                        <p>A space exploration web project highlighting NASA data and an engaging visual interface for discovering planets and missions.</p>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <a href="https://cakemanm.github.io/08-prj-loreal-chatbot/" target="_blank" class="project-img-link">
-                        <div class="project-img-wrap">
-                            <img src="images/charity-water.png" alt="L'Oréal Chatbot preview">
-                            <div class="project-overlay">Live Demo ↗</div>
-                        </div>
-                    </a>
-                    <div class="project-info">
-                        <span class="project-num">06</span>
-                        <h3><a href="https://cakemanm.github.io/08-prj-loreal-chatbot/" target="_blank">L'Oréal Chatbot</a></h3>
-                        <p>An interactive L'Oréal chatbot demo featuring conversational product support and a polished brand-driven user experience.</p>
-                    </div>
-                </article>
-
-                <article class="project-card project-card--featured">
-                    <a href="https://github.com/Cakemanm/Blackjack" target="_blank" class="project-img-link">
-                        <div class="project-img-wrap">
-                            <img src="images/card.jpg" alt="Blackjack Game">
-                            <div class="project-overlay">GitHub ↗</div>
-                        </div>
-                    </a>
-                    <div class="project-info">
-                        <span class="project-num">07</span>
-                        <h3><a href="https://github.com/Cakemanm/Blackjack" target="_blank">Blackjack Game</a></h3>
-                        <p>A fully working console-based Blackjack game built in Java during CSCE 145, featuring complete card game logic and player interaction.</p>
-                        <span class="project-badge">Java · GitHub</span>
-                    </div>
-                </article>
-
-            </div>
+        <div class="d20">
+            <button type="button" class="d20-btn" aria-label="Roll a D20">
+                <i class="fa-solid fa-dice-d20" aria-hidden="true"></i>
+            </button>
+            <p class="d20-result" aria-live="polite">Roll to Attack</p>
         </div>
-    </section>
 
-    <!-- CONTACT -->
-    <section class="section contact-section reveal" id="contact">
-        <div class="section-inner contact-inner">
-            <span class="tag">04 / Contact</span>
-            <h2 class="section-heading">Get In Touch</h2>
-            <p class="contact-sub">Interested in collaborating or have a question? Feel free to reach out.</p>
-            <div class="contact-btns">
-                <a href="https://www.linkedin.com/in/jake-mcnulty-116800333/" target="_blank" class="btn-primary btn-large"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-                <a href="https://github.com/Cakemanm" target="_blank" class="btn-ghost btn-large"><i class="fa-brands fa-github"></i> GitHub</a>
-            </div>
-            <p class="contact-email"><i class="fa-solid fa-envelope"></i> or email me at <span>jakeamcnu@gmail.com</span></p>
-        </div>
-    </section>
+        <ul class="footer-links">
+            <li><a href="mailto:jakeamcnu@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.linkedin.com/in/jake-mcnulty-116800333/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></li>
+            <li><a href="https://github.com/Cakemanm" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+        </ul>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-        <span class="nav-logo">JM</span>
-        <p>&copy; 2025 Jake McNulty — CSCE 190</p>
-        <div class="footer-links">
-            <a href="https://github.com/Cakemanm" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
-            <a href="https://www.linkedin.com/in/jake-mcnulty-116800333/" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-        </div>
-    </footer>
-
-    <!-- BACK TO TOP -->
-    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
-
-    <script>
-        // Scroll reveal
-        const reveals = document.querySelectorAll('.reveal');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('revealed');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.12 });
-        reveals.forEach(el => observer.observe(el));
-
-        // Active nav highlight + back to top visibility
-        const sections = document.querySelectorAll('section[id]');
-        const navLinks = document.querySelectorAll('.nav-links a');
-        const backToTop = document.getElementById('backToTop');
-
-        window.addEventListener('scroll', () => {
-            // nav highlight
-            let current = '';
-            sections.forEach(section => {
-                if (window.scrollY >= section.offsetTop - 120) {
-                    current = section.getAttribute('id');
-                }
-            });
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === '#' + current) link.classList.add('active');
-            });
-
-            // back to top
-            backToTop.classList.toggle('visible', window.scrollY > 400);
-        });
-    </script>
-
+        <p class="footer-copy">&copy; 2026 Jake McNulty - Designed &amp; built by hand</p>
+        <a href="#" class="footer-top">Back to Top &uarr;</a>
+     </footer>
+<script src="script.js"></script>
 </body>
 </html>
