@@ -1059,3 +1059,44 @@ body, body * {
 .post-nav a {
     color: var(--crimson-light);
 }
+
+.works-cited p {
+    padding-left: 2rem;
+    text-indent: -2rem;        /* pulls the first line back out to the left */
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.annotated-bib {
+    margin-top: 3rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+}
+
+.annotated-bib summary {
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--crimson-light);
+}
+
+.annotated-bib[open] summary {
+    border-bottom: 1px solid var(--border);
+}
+
+.annotated-bib > :not(summary) {
+    margin-left: 1.25rem;
+    margin-right: 1.25rem;
+}
+
+.bib-citation {
+    margin-top: 2rem;
+    padding-left: 2rem;
+    text-indent: -2rem;          /* MLA hanging indent */
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
