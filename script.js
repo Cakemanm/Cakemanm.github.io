@@ -43,3 +43,26 @@ if (copyBtn && copyStatus) {
         setTimeout(() => { copyStatus.textContent = ""; }, 2500);   //clears message after 2.5s
     })
 }
+
+const filterBtns = document.querySelectorAll(".filter-btn");
+const writingItems = document.querySelectorAll(".writing-item");
+const writingEmpty = document.querySelector(".writing-empty");
+
+if (writingEmpty) writingEmpty.hidden = writingItems.length > 0;
+
+filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter;
+        let shown = 0;
+
+        filterBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+
+        writingItems.forEach((item) => {
+            const match = filter === "all" || item.dataset.category === filter;
+            item.hidden = !match;
+            if (match) shown++;
+        });
+
+        if (writingEmpty) writingEmpty.hidden = shown > 0;
+    });
+});

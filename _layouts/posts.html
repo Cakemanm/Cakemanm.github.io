@@ -1,0 +1,33 @@
+---
+layout: default
+---
+<article class="section post post-{{ page.category | slugify }}">
+    <a href="{{ '/writing/' | relative_url }}" class="back-link">&larr; All Writing</a>
+
+    <header class="post-header">
+        <p class="card-role">{{ page.category }} · {{ page.date | date: "%B %-d, %Y" }}</p>
+        <h1 class="post-title">{{ page.title }}</h1>
+        {% if page.description %}<p class="post-description">{{ page.description }}</p>{% endif %}
+        <div class="divider"><span>&#x269C;&#xFE0E;</span></div>
+    </header>
+
+    <div class="post-content">
+        {{ content }}
+    </div>
+
+    {% if page.pdf %}
+    <div class="post-pdf">
+        <iframe src="{{ page.pdf | relative_url }}" class="pdf-viewer" title="{{ page.title }} (PDF)"></iframe>
+        <p class="pdf-download">
+            <a href="{{ page.pdf | relative_url }}" class="btn" download>
+                <i class="fa-solid fa-download" aria-hidden="true"></i> Download PDF
+            </a>
+        </p>
+    </div>
+    {% endif %}
+
+    <nav class="post-nav" aria-label="More writing">
+        {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+        {% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title }} &rarr;</a>{% endif %}
+    </nav>
+</article>

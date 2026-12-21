@@ -1,0 +1,33 @@
+---
+layout: default
+title: Writing
+---
+<section class="section">
+    <header class="section-header">
+        <h1>Writing</h1>
+        <div class="divider"><span>&#x269C;&#xFE0E;</span></div>
+        <p>Blog posts, essays, short stories, and poetry.</p>
+    </header>
+
+    <div class="writing-filters" role="group" aria-label="Filter by category">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="blog" aria-pressed="false">Blog</button>
+        <button type="button" class="filter-btn" data-filter="essay" aria-pressed="false">Essays</button>
+        <button type="button" class="filter-btn" data-filter="story" aria-pressed="false">Stories</button>
+        <button type="button" class="filter-btn" data-filter="poetry" aria-pressed="false">Poetry</button>
+    </div>
+
+    <ul class="writing-list">
+        {% for post in site.posts %}
+        <li class="writing-item" data-category="{{ post.category | slugify }}">
+            <a href="{{ post.url | relative_url }}">
+                <span class="writing-meta">{{ post.category }} · {{ post.date | date: "%b %Y" }}</span>
+                <span class="writing-title">{{ post.title }}</span>
+                {% if post.description %}<span class="writing-desc">{{ post.description }}</span>{% endif %}
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <p class="writing-empty" hidden>Nothing here yet. Check back soon.</p>
+</section>

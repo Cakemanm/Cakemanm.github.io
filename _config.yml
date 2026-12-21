@@ -3,10 +3,13 @@ description: Game & Systems Designer
 url: "https://cakemanm.github.io"
 baseurl: ""
 
+timezone: America/New_York
+
 defaults:
   - scope:
       type: posts
     values:
+      layout: post
       permalink: /writing/:title/
 
 exclude:
