@@ -9,19 +9,47 @@ title: Writing
         <p>Blog posts, essays, short stories, and poetry.</p>
     </header>
 
-    <div class="writing-filters" role="group" aria-label="Filter by category">
-        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" class="filter-btn" data-filter="blog" aria-pressed="false">Blog</button>
-        <button type="button" class="filter-btn" data-filter="essay" aria-pressed="false">Essays</button>
-        <button type="button" class="filter-btn" data-filter="story" aria-pressed="false">Stories</button>
-        <button type="button" class="filter-btn" data-filter="poetry" aria-pressed="false">Poetry</button>
+    <!-- Main filters -->
+    <div class="writing-filters" role="group" aria-label="Filter by type">
+        <button type="button" class="filter-btn type-btn" data-type="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn type-btn" data-type="blog" aria-pressed="false">Blog</button>
+        <button type="button" class="filter-btn type-btn" data-type="essay" aria-pressed="false">Essays</button>
+        <button type="button" class="filter-btn type-btn" data-type="story" aria-pressed="false">Stories</button>
+        <button type="button" class="filter-btn type-btn" data-type="poetry" aria-pressed="false">Poetry</button>
     </div>
 
-    <ul class="writing-list">
+    <!-- Sub-filters + collection cards (shown by JavaScript when relevant) -->
+    {% assign series_groups = site.posts | where_exp: "p", "p.series" | group_by: "series" %}
+    <div class="subfilter-panel" hidden>
+        <div class="sub-filters" role="group" aria-label="Filter by collection"></div>
+
+        <div class="collection-grid">
+            {% for group in series_groups %}
+            {% assign first = group.items | first %}
+            {% assign info = site.data.series[group.name] %}
+            <article class="collection-card"
+                     data-series="{{ group.name | slugify }}"
+                     data-name="{{ group.name }}"
+                     data-category="{{ first.category | slugify }}">
+                <p class="card-role">{{ group.items.size }} {% if group.items.size == 1 %}story{% else %}stories{% endif %}</p>
+                <h3 class="mini-title">{{ group.name }}</h3>
+                {% if info %}<p class="mini-desc">{{ info.description }}</p>{% endif %}
+                <button type="button" class="series-jump" data-series="{{ group.name | slugify }}">
+                    Show only this collection &darr;
+                </button>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- List -->
+    <ul class="writing-list" id="writing-list">
         {% for post in site.posts %}
-        <li class="writing-item" data-category="{{ post.category | slugify }}">
+        <li class="writing-item" data-category="{{ post.category | slugify }}" data-series="{{ post.series | slugify }}">
             <a href="{{ post.url | relative_url }}">
-                <span class="writing-meta">{{ post.category }} · {{ post.date | date: "%b %Y" }}</span>
+                <span class="writing-meta">
+                    {{ post.category }}{% if post.series %} · {{ post.series }}{% endif %} · {{ post.date | date: "%b %Y" }}
+                </span>
                 <span class="writing-title">{{ post.title }}</span>
                 {% if post.description %}<span class="writing-desc">{{ post.description }}</span>{% endif %}
             </a>
