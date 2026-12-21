@@ -44,25 +44,103 @@ if (copyBtn && copyStatus) {
     })
 }
 
-const filterBtns = document.querySelectorAll(".filter-btn");
+// ===== Writing page filters =====
+const typeBtns = document.querySelectorAll(".type-btn");
 const writingItems = document.querySelectorAll(".writing-item");
-const writingEmpty = document.querySelector(".writing-empty");
 
-if (writingEmpty) writingEmpty.hidden = writingItems.length > 0;
+if (writingItems.length) {
+    const panel = document.querySelector(".subfilter-panel");
+    const subRow = document.querySelector(".sub-filters");
+    const cards = document.querySelectorAll(".collection-card");
+    const writingEmpty = document.querySelector(".writing-empty");
+    const plurals = { blog: "Posts", essay: "Essays", story: "Stories", poetry: "Poems" };
 
-filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-        const filter = btn.dataset.filter;
+    // type = main filter, series = "" (all), "none" (standalone), or a collection slug
+    let state = { type: "all", series: "" };
+
+    function render() {
+        typeBtns.forEach((b) => b.setAttribute("aria-pressed", b.dataset.type === state.type));
+
+        // Collections that belong to the selected type
+        const typeCards = [...cards].filter((c) => c.dataset.category === state.type);
+        const hasStandalone = [...writingItems].some(
+            (i) => i.dataset.category === state.type && !i.dataset.series
+        );
+
+        if (typeCards.length) {
+            panel.hidden = false;
+
+            // Rebuild the small buttons
+            subRow.innerHTML = "";
+            const addSub = (value, label) => {
+                const b = document.createElement("button");
+                b.type = "button";
+                b.className = "sub-btn";
+                b.dataset.series = value;
+                b.textContent = label;
+                b.setAttribute("aria-pressed", state.series === value);
+                subRow.append(b);
+            };
+            addSub("", "All " + (plurals[state.type] || ""));
+            typeCards.forEach((c) => addSub(c.dataset.series, c.dataset.name));
+            if (hasStandalone) addSub("none", "Standalone");
+
+            // Show all of this type's cards, or only the selected one
+            cards.forEach((c) => {
+                const inType = c.dataset.category === state.type;
+                c.hidden = !(inType && (state.series === "" || state.series === c.dataset.series));
+                c.classList.toggle("is-selected", c.dataset.series === state.series);
+            });
+        } else {
+            panel.hidden = true;
+        }
+
+        // Filter the list
         let shown = 0;
-
-        filterBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
-
         writingItems.forEach((item) => {
-            const match = filter === "all" || item.dataset.category === filter;
-            item.hidden = !match;
-            if (match) shown++;
+            const typeOk = state.type === "all" || item.dataset.category === state.type;
+            const seriesOk =
+                state.series === "" ||
+                (state.series === "none" ? !item.dataset.series : item.dataset.series === state.series);
+            item.hidden = !(typeOk && seriesOk);
+            if (!item.hidden) shown++;
         });
-
         if (writingEmpty) writingEmpty.hidden = shown > 0;
+
+        // Keep the address shareable: /writing/#story or /writing/#chained
+        const hash = state.series && state.series !== "none" ? state.series
+                   : state.type !== "all" ? state.type : "";
+        history.replaceState(null, "", location.pathname + (hash ? "#" + hash : ""));
+    }
+
+    typeBtns.forEach((btn) =>
+        btn.addEventListener("click", () => {
+            state = { type: btn.dataset.type, series: "" };
+            render();
+        })
+    );
+
+    // Small buttons are created by render(), so listen on their container
+    subRow.addEventListener("click", (e) => {
+        const btn = e.target.closest(".sub-btn");
+        if (!btn) return;
+        state.series = btn.dataset.series;
+        render();
     });
-});
+
+    document.querySelectorAll(".series-jump").forEach((btn) =>
+        btn.addEventListener("click", () => {
+            state.series = btn.dataset.series;
+            render();
+            document.getElementById("writing-list").scrollIntoView({ behavior: "smooth" });
+        })
+    );
+
+    // Open pre-filtered from a link like /writing/#chained or /writing/#essay
+    const hash = location.hash.slice(1);
+    const card = hash && document.querySelector(`.collection-card[data-series="${hash}"]`);
+    if (card) state = { type: card.dataset.category, series: hash };
+    else if (hash && document.querySelector(`.type-btn[data-type="${hash}"]`)) state.type = hash;
+
+    render();
+}
