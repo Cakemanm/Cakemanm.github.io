@@ -1,48 +1,16 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Page Not Found - Jake McNulty</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Courier+Prime:wght@400;700&family=Cedarville+Cursive&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-</head>
-<body>
-    <!-- Nav Bar-->
-    <nav class="nav">
-        <a href="../index.html" class="nav-text">JAM</a>
-        <span class="nav-icon">&#x269C;&#xFE0E;</span>
-        <ul class="nav-links">
-            <li><a href="../files/resume.pdf"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>Resume</a></li>
-            <li><a href="../index.html#highlighted-work"><i class="fa-solid fa-gamepad" aria-hidden="true"></i>Highlighted Work</a></li>
-            <li><a href="../index.html#tabletop"><i class="fa-solid fa-dice-d20" aria-hidden="true"></i>TTRPG Design</a></li>
-            <li><a href="../index.html#other-projects"><i class="fa-solid fa-folder-open" aria-hidden="true"></i>Other Projects</a></li>
-            <li><a href="../index.html#about-skills"><i class="fa-solid fa-user" aria-hidden="true"></i>About & Skills</a></li>
-            <li><a href="../index.html#contact"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Contact</a></li>
-        </ul>
-    </nav>
+---
+layout: default
+title: Page Not Found
+permalink: /404.html
+---
 
     <main class="section not-found">
         <i class="fa-solid fa-dice-d20 not-found-die" aria-hidden="true"></i>
         <p class="hero-eyebrow">Error 404</p>
         <h1>You rolled a Nat 1.</h1>
         <p>The page you were looking for doesn't exist (or has disapeared into the void).</p>
-        <a href="index.html" class="btn">Return to Home</a>
+        <a href="{{ '/' | relative_url }}" class="btn">Return to Home</a>
     </main>
 
-    <!-- Footer -->
-     <footer class="footer">
-        <span class="footer-icon">&#x269C;&#xFE0E;</span>
-
-        <ul class="footer-links">
-            <li><a href="mailto:jakeamcnu@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></li>
-            <li><a href="https://www.linkedin.com/in/jake-mcnulty-116800333/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></li>
-            <li><a href="https://github.com/Cakemanm" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
-        </ul>
-
-        <p class="footer-copy">&copy; 2026 Jake McNulty - Designed &amp; built by hand</p>
-        <a href="#" class="footer-top">Back to Top &uarr;</a>
-     </footer>
 </body>
 </html>
