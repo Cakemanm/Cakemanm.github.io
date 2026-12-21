@@ -144,3 +144,25 @@ if (writingItems.length) {
 
     render();
 }
+
+// ===== Mobile nav menu =====
+const siteNav = document.querySelector(".nav");
+const navToggle = document.querySelector(".nav-toggle");
+
+if (siteNav && navToggle) {
+    const toggleIcon = navToggle.querySelector("i");
+
+    function setMenu(open) {
+        siteNav.classList.toggle("is-open", open);
+        navToggle.setAttribute("aria-expanded", open);
+        navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        toggleIcon.className = open ? "fa-solid fa-xmark" : "fa-solid fa-bars";   // ☰ becomes ✕
+    }
+
+    navToggle.addEventListener("click", () => setMenu(!siteNav.classList.contains("is-open")));
+
+    // Close the menu after picking a link, pressing Escape, or tapping anywhere else
+    siteNav.querySelectorAll(".nav-links a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+    document.addEventListener("click", (e) => { if (!siteNav.contains(e.target)) setMenu(false); });
+}

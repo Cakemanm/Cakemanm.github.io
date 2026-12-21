@@ -811,6 +811,20 @@ a {
     .skills-groups { grid-template-columns: repeat(2, auto); }
     .skill-group:nth-child(odd)::before { display: none; }
     .mini-grid { grid-template-columns: 1fr; }
+    .section { padding: 3rem 1.25rem; }                 /* 5rem/2rem is too roomy on a phone */
+    .hero { padding: 2.5rem 1.25rem; gap: 2rem; }
+    .hero-image { max-width: 280px; justify-self: center; }
+
+    .contact-card { padding: 2rem 1.25rem; }
+    .contact-email { flex-wrap: wrap; justify-content: center; }
+    .contact-address { overflow-wrap: anywhere; }       /* stops the email from overflowing the card */
+
+    .skills-ribbon { padding: 1.5rem 1rem; }
+    .skills-groups { column-gap: 2rem; }
+    .skill-group + .skill-group::before { left: -1rem; }   /* keeps the dividers centered in the smaller gap */
+
+    .writing-title { font-size: 1.3rem; }
+    .post-nav { flex-direction: column; }
 }
 
 /* ======================
@@ -913,7 +927,6 @@ body, body * {
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.5rem;
-    margin-bottom: 2.5rem;
 }
 
 .filter-btn {
@@ -1117,7 +1130,7 @@ body, body * {
 }
 
 .post-content hr::after {
-    content: "⚜";               /* scene breaks show as a fleur-de-lis */
+    content: "\269C\FE0E";              /* scene breaks show as a fleur-de-lis */
     color: var(--crimson-light);
     font-size: 1.25rem;
 }
@@ -1250,4 +1263,80 @@ body, body * {
 .series-box [aria-current="page"] {
     color: var(--text);
     font-weight: 700;
+}
+
+.nav-toggle {
+    display: none;                      /* hidden on desktop */
+}
+
+@media (max-width: 1100px) {
+    .nav {
+        padding: 0.75rem 1.25rem;
+    }
+
+    .nav-icon {
+        font-size: 2.25rem;
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+        justify-self: end;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;                /* big enough to tap comfortably */
+        background: none;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: var(--text);
+        font-size: 1.25rem;
+        cursor: pointer;
+    }
+
+    .nav-toggle:hover,
+    .nav-toggle:focus-visible {
+        color: var(--crimson-light);
+        border-color: var(--crimson);
+    }
+
+    /* The dropdown */
+    .nav-links {
+        position: absolute;
+        top: calc(100% + 5px);          /* sits just under the nav's crimson border */
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: 0.25rem 1.25rem 0.75rem;
+        background: var(--nav-bg);
+        border-bottom: 3px solid var(--crimson);
+
+        /* closed state */
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s;
+    }
+
+    .nav.is-open .nav-links {
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+        transition: opacity 0.2s, transform 0.2s, visibility 0s;
+    }
+
+    .nav-links a {
+        width: 100%;
+        padding: 0.85rem 0;
+        font-size: 1.1rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links li:last-child a {
+        border-bottom: none;
+    }
+
+    .nav-links a::after {
+        display: none;                  /* the sliding underline doesn't fit a list menu */
+    }
 }
