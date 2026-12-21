@@ -898,3 +898,164 @@ html.theme-teal {
 body, body * {
     transition: color 0.6s, background-color 0.6s, border-color 0.6s;
 }
+
+/* ======================
+    Writing
+========================= */
+
+.writing-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.filter-btn {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.35rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.filter-btn:hover,
+.filter-btn:focus-visible {
+    color: var(--crimson-light);
+    border-color: var(--crimson);
+}
+
+.filter-btn[aria-pressed="true"] {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    color: var(--text);
+}
+
+.writing-list {
+    list-style: none;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.writing-item a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: padding-left 0.2s;
+}
+
+.writing-item a:hover {
+    padding-left: 0.75rem;              /* nudges the entry right on hover */
+}
+
+.writing-meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--crimson-light);
+}
+
+.writing-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.writing-desc {
+    color: var(--text-muted);
+}
+
+.writing-empty {
+    text-align: center;
+    color: var(--text-muted);
+}
+
+/* Single post */
+.section.post {
+    max-width: 760px;                   /* narrower, for comfortable reading */
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 2rem;
+    color: var(--crimson-light);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+}
+
+.post-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.post-title {
+    font-size: clamp(2.25rem, 5vw, 3.25rem);
+    line-height: 1.1;
+    margin: 0.25rem 0 0.5rem;
+}
+
+.post-description {
+    color: var(--text-muted);
+    font-style: italic;
+    margin: 0;
+}
+
+.post-content {
+    font-size: 1.15rem;
+    line-height: 1.75;
+}
+
+.post-content h2 {
+    font-size: 1.75rem;
+    margin: 2.5rem 0 0.75rem;
+}
+
+.post-content a {
+    color: var(--crimson-light);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.post-content blockquote {
+    margin: 1.5rem 0;
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--crimson);
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.post-content img {
+    max-width: 100%;
+    border-radius: 6px;
+}
+
+/* Poetry keeps your line breaks */
+.post-poetry .post-content p {
+    white-space: pre-line;
+}
+
+.post-pdf {
+    margin-top: 2.5rem;
+}
+
+.post-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+}
+
+.post-nav a {
+    color: var(--crimson-light);
+}
